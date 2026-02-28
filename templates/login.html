@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | E-Sign RSUD Sekarwangi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #008080;
+            --primary-hover: #006666;
+            --accent: #ff9800;
+        }
+        body {
+            margin: 0; padding: 0; font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f4 0%, #d1e8e8 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+        .login-card {
+            background: white; width: 100%; max-width: 400px;
+            border-radius: 16px; box-shadow: 0 15px 35px rgba(0,128,128,0.1);
+            overflow: hidden;
+        }
+        .login-header {
+            background: var(--primary); padding: 30px 20px;
+            text-align: center; color: white; border-bottom: 4px solid var(--accent);
+        }
+        .login-header h2 { margin: 0 0 10px 0; font-size: 24px; }
+        .login-header p { margin: 0; font-size: 14px; opacity: 0.9; }
+        
+        .login-body { padding: 30px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568; font-size: 14px; }
+        .form-control {
+            width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0;
+            border-radius: 8px; font-size: 15px; transition: 0.3s; box-sizing: border-box;
+        }
+        .form-control:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(0,128,128,0.1); }
+        
+        .btn-login {
+            width: 100%; padding: 14px; background: var(--primary);
+            color: white; border: none; border-radius: 8px;
+            font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-login:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        
+        .alert {
+            background: #fed7d7; color: #c53030; padding: 10px;
+            border-radius: 8px; margin-bottom: 20px; font-size: 14px; text-align: center;
+            border: 1px solid #feb2b2;
+        }
+        .footer-text { text-align: center; margin-top: 20px; font-size: 12px; color: #a0aec0; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-header">
+            <img src="https://img.icons8.com/color/96/medical-doctor.png" width="60" alt="Logo">
+            <h2>Portal Medis</h2>
+            <p>RSUD Sekarwangi Sukabumi</p>
+        </div>
+        
+        <div class="login-body">
+            {% with messages = get_flashed_messages(category_filter=["danger"]) %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="form-group">
+                    <label>Username (NIP/ID Dokter)</label>
+                    <input type="text" name="username" class="form-control" placeholder="Masukkan ID Anda" required autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-login">MASUK SISTEM</button>
+            </form>
+            <div class="footer-text">Hanya untuk staf medis terotorisasi.</div>
+        </div>
+    </div>
+
+</body>
+</html>

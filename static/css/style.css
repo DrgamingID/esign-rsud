@@ -1,0 +1,127 @@
+:root {
+    --primary: #008080;
+    --primary-hover: #006666;
+    --accent: #ff9800;
+    --danger: #e53e3e;
+    --bg: #f7fafc;
+}
+
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: var(--bg); display: flex; flex-direction: column; min-height: 100vh; }
+
+.main-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #005f5f 100%);
+    color: white; padding: 20px; text-align: center; border-bottom: 5px solid var(--accent);
+}
+
+.wrapper { display: flex; max-width: 1400px; margin: 20px auto; gap: 20px; padding: 0 20px; flex: 1; }
+
+.sidebar { width: 350px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: fit-content; position: sticky; top: 20px; }
+
+.preview-container { 
+    flex: 1; background: #edf2f7; border-radius: 12px; min-height: 600px; 
+    display: flex; justify-content: center; align-items: center; position: relative; border: 2px dashed #cbd5e0; cursor: pointer;
+}
+
+.preview-container.drag-over { border-color: var(--primary); background: #e0f2f1; }
+
+#sig-draw { border: 2px solid #edf2f7; border-radius: 8px; width: 100%; height: 160px; cursor: crosshair; background: #fff; }
+
+.btn-primary {
+    width: 100%; padding: 15px; background: var(--primary); color: white; border: none; 
+    border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 20px;
+    position: relative;
+}
+
+.btn-primary.loading { background: #cbd5e0; pointer-events: none; color: transparent; }
+.btn-primary.loading::after {
+    content: ""; position: absolute; width: 20px; height: 20px; top: 50%; left: 50%;
+    margin: -10px 0 0 -10px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%;
+    border-top-color: #fff; animation: spin 0.8s linear infinite;
+}
+
+.btn-secondary-outline { width: 100%; padding: 10px; border: 1px solid var(--primary); color: var(--primary); background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.btn-danger-outline { background: transparent; border: 1px solid var(--danger); color: var(--danger); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+
+/* FIX: Tanda tangan melayang & tidak kepotong */
+#floating-sig { 
+    position: absolute; border: 2px dashed var(--primary); 
+    background: rgba(0, 128, 128, 0.1); cursor: move; 
+    resize: both; overflow: visible; z-index: 100;
+}
+#floating-sig img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+#loading-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.8); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; }
+.spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+.status-msg { margin-top: 10px; text-align: center; color: var(--primary); display: none; }
+
+@media (max-width: 900px) { .wrapper { flex-direction: column; } .sidebar { width: 100%; position: static; } }
+
+/* --- Style Badge Nama & Ukuran File --- */
+.file-info-badge {
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    border: 1.5px solid #edf2f7;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeInDown 0.4s ease-out;
+}
+
+/* Ukuran file dengan teks lebih kecil/abu */
+.file-size {
+    font-size: 11px;
+    color: #718096;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 400;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- DARK MODE STYLES --- */
+body.dark-mode {
+    --bg: #1a202c;
+    --text: #f7fafc;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+body.dark-mode .sidebar {
+    background: #2d3748;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .preview-container {
+    background: #2d3748;
+    border-color: #4a5568;
+}
+
+body.dark-mode .file-info-badge {
+    background: #4a5568;
+    color: #e2e8f0;
+    border-color: #718096;
+}
+
+body.dark-mode h3 {
+    color: var(--accent);
+}
+
+body.dark-mode .btn-secondary-outline {
+    background: #4a5568;
+    color: white;
+    border-color: #718096;
+}

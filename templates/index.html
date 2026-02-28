@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Sign RSUD Sekarwangi | Dashboard Medis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content" style="display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; width: 100%;">
+            <div class="header-titles" style="text-align: left;">
+                <h2 style="margin: 0; font-size: 1.5rem;">RSUD SEKARWANGI</h2>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; opacity: 0.9;">Sistem Tanda Tangan Elektronik Terpercaya</p>
+            </div>
+            
+            <div class="header-actions" style="display: flex; align-items: center; gap: 15px;" >
+                <div style="text-align: right; line-height: 1.2;">
+                    <span style="font-weight: bold; font-size: 0.95rem;">Halo, {{ nama }}</span><br>
+                    <span style="font-size: 0.75rem; opacity: 0.8;">{{ role }}</span>
+                </div>
+                
+                <button id="dark-mode-toggle" class="btn-theme-toggle" style="background: transparent; border: 1px solid white; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer;">
+                    🌙 Mode Gelap
+                </button>
+                
+                {% if role == 'Admin Rekam Medis' %}
+                    <a href="{{ url_for('admin_dashboard') }}" style="background: #ff9800; color: white; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; font-size: 0.9rem;">
+                        ⚙️ Panel Admin
+                    </a>
+                {% endif %}
+                
+                <a href="{{ url_for('logout') }}" style="background: #e53e3e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; transition: 0.2s;">
+                    🚪 Keluar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <aside class="sidebar">
+            <section>
+                <h3>1. Spesimen TTE</h3>
+                <canvas id="sig-draw"></canvas>
+                <div class="sig-action-bar" style="display:flex; justify-content:space-between; margin-top:10px;">
+                    <button class="btn-danger-outline" onclick="clearSig()">Hapus</button>
+                    <label class="checkbox-label" style="font-size:14px;">
+                        <input type="checkbox" id="add-qr" checked> Tambah QR Verifikasi
+                    </label>
+                </div>
+            </section>
+
+            <section class="doc-section" style="margin-top:30px;">
+                <h3>2. Dokumen Medis</h3>
+                <input type="file" id="pdf-upload" accept="application/pdf" style="display:none;" onchange="handleFileSelect(this.files[0])">
+                <button class="btn-secondary-outline" onclick="document.getElementById('pdf-upload').click()">
+                    📁 PILIH BERKAS PDF
+                </button>
+            </section>
+
+            <div id="nav-section" class="hidden nav-panel" style="margin-top:20px; text-align:center;">
+                <h3>3. Navigasi Halaman</h3>
+                <div class="nav-controls">
+                    <button class="nav-btn" onclick="changePage(-1)">‹</button>
+                    <span id="page-info" class="page-counter">0 / 0</span>
+                    <button class="nav-btn" onclick="changePage(1)">›</button>
+                </div>
+            </div>
+
+            <button id="btn-submit" class="btn-primary" onclick="submitSign()">TANDA TANGANI SEKARANG</button>
+            <div id="status-msg" class="status-msg">Memproses...</div>
+        </aside>
+
+        <main class="preview-area">
+            <div id="active-filename" class="file-info-badge hidden"></div>
+
+            <div class="preview-container" id="drop-zone" onclick="triggerFile()">
+                <div id="loading-overlay">
+                    <div class="spinner"></div>
+                    <p>Menyiapkan Pratinjau...</p>
+                </div>
+
+                <div id="placeholder-text" class="placeholder-content">
+                    <img src="https://img.icons8.com/color/96/medical-history.png" alt="Icon Dokumen"/><br>
+                    <p>Silakan <b>Klik Area Ini</b> atau <b>Drag & Drop</b> PDF di sini</p>
+                    <span class="sub-text" style="font-size: 0.8rem; color: #888;">Format didukung: PDF (Maks. 10MB)</span>
+                </div>
+
+                <div id="pdf-render-area" class="hidden">
+                    <canvas id="pdf-canvas"></canvas>
+                    <div id="floating-sig">
+                        <img id="sig-preview-img" src="" alt="Preview TTE">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
